@@ -175,18 +175,17 @@
         let posL = clamp((l - 0.20) / 0.56, 0, 1);
         posL = Math.pow(posL, 0.96);
 
-        // Airy stochastic star probability:
-        // Bright cheeks/forehead/nose get gentle airy constellation density; dark eyes/brows/hair stay open sky!
+        // High-clarity starry portrait (~4,800 crisp pure white stars: unmistakable pretty face + real star sparkle!)
         const prob = rim > 0.5
-          ? 0.36
-          : clamp(posL * 0.26 * m, 0, 0.27);
+          ? 0.90
+          : clamp(posL * 0.85 * m, 0, 0.88);
 
-        if (prob < 0.025 || h2 > prob) continue;
+        if (prob < 0.035 || h2 > prob) continue;
 
-        const finalLum = rim > 0.5 ? (0.58 + h * 0.34) : clamp(0.28 + posL * 0.72, 0.24, 1.0);
+        const finalLum = rim > 0.5 ? (0.62 + h * 0.34) : clamp(0.22 + posL * 0.78, 0.20, 1.0);
 
-        // Wide organic scatter so stars feel genuinely celestial (zero grid feel!)
-        const jitterAmt = 1.15;
+        // Organic cosmic scatter (zero grid feel, super crisp facial clarity)
+        const jitterAmt = 0.76;
         const tx = (x - centerPxX + (h - 0.5) * jitterAmt) * scaleX;
         const ty = -(y - centerPxY + (hash2D(y, x) - 0.5) * jitterAmt) * scaleY;
 

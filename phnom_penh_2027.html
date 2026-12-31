@@ -688,7 +688,7 @@
     <!-- Section 2: Her Face Written in the Stars — Grand Finale -->
     <div id="section2-hud" class="section2-hud">
       <div class="section2-kicker">Written in the Stars · N ∞ D</div>
-      <div class="section2-sub">Even the stars in Phnom Penh’s sky know your face</div>
+      <div class="section2-sub">Even the stars in Phnom Penh’s sky know what real beauty is</div>
       <div class="section2-kicker" style="margin-top: 4px; color: var(--muted-slate); opacity: 0.82;">Happy New Year 2027 · Always Yours</div>
     </div>
 
@@ -6651,18 +6651,17 @@
         let posL = clamp((l - 0.20) / 0.56, 0, 1);
         posL = Math.pow(posL, 0.96);
 
-        // Airy stochastic star probability:
-        // Bright cheeks/forehead/nose get gentle airy constellation density; dark eyes/brows/hair stay open sky!
+        // High-clarity starry portrait (~4,800 crisp pure white stars: unmistakable pretty face + real star sparkle!)
         const prob = rim > 0.5
-          ? 0.36
-          : clamp(posL * 0.26 * m, 0, 0.27);
+          ? 0.90
+          : clamp(posL * 0.85 * m, 0, 0.88);
 
-        if (prob < 0.025 || h2 > prob) continue;
+        if (prob < 0.035 || h2 > prob) continue;
 
-        const finalLum = rim > 0.5 ? (0.58 + h * 0.34) : clamp(0.28 + posL * 0.72, 0.24, 1.0);
+        const finalLum = rim > 0.5 ? (0.62 + h * 0.34) : clamp(0.22 + posL * 0.78, 0.20, 1.0);
 
-        // Wide organic scatter so stars feel genuinely celestial (zero grid feel!)
-        const jitterAmt = 1.15;
+        // Organic cosmic scatter (zero grid feel, super crisp facial clarity)
+        const jitterAmt = 0.76;
         const tx = (x - centerPxX + (h - 0.5) * jitterAmt) * scaleX;
         const ty = -(y - centerPxY + (hash2D(y, x) - 0.5) * jitterAmt) * scaleY;
 
@@ -7088,8 +7087,8 @@
           // Real background music track: assets/audio/6.mp3
           this.bgTrack = null;
           this.bgTrackFailed = false;
-          this.bgTrackVolume = 0;
-          this.bgTargetVolume = 0.24;
+          this.bgTrackVolume = 0.32;
+          this.bgTargetVolume = 0.32;
           this.bgFadeRaf = null;
 
           this.sparklerActive = true;
@@ -7101,7 +7100,7 @@
             const track = new Audio('assets/audio/6.mp3');
             track.loop = true;
             track.preload = 'auto';
-            track.volume = 0;
+            track.volume = this.bgTargetVolume;
             track.muted = this.muted;
             track.addEventListener('error', () => {
               this.bgTrackFailed = true;
@@ -7116,6 +7115,9 @@
           this._initBgTrack();
           if (!this.bgTrack || this.bgTrackFailed) return;
           this.bgTrack.muted = this.muted;
+          if (this.bgTrack.volume < 0.05 && this.bgTargetVolume > 0.05) {
+            this.bgTrack.volume = this.bgTargetVolume;
+          }
           if (this.bgTrack.paused) {
             const p = this.bgTrack.play();
             if (p && typeof p.catch === 'function') {
@@ -10468,7 +10470,7 @@
 
           sparklerCord.hide();
           audio.updateSparkler(0, 3, false);
-          audio.fadeBgTrack(0.78, 1600);
+          audio.fadeBgTrack(0.85, 1600);
           ui.pullHud.classList.add('hidden');
           ui.whisper.classList.add('hidden');
           container.classList.remove('phase-pull');
@@ -10814,6 +10816,7 @@
         const elapsedMs = performance.now() - pointerDownTime;
 
         if (state.phase === 'PULL') {
+          audio.init();
           state.isDraggingCord = false;
           // Clean tap fallback if user tapped rather than dragged
           if (!state.pullTriggeredThisDrag && pointerTotalDist < 12 && elapsedMs < 360) {
@@ -10970,6 +10973,7 @@
         postPipeline,
         sharedUniforms,
         herStarPortrait,
+        audio,
         getSceneDrawCalls: () => postPipeline.lastSceneCalls,
         getScrollProgress: () => state.scrollCurrent,
         setScrollTarget: (v) => scrollToChapter(v, false),
